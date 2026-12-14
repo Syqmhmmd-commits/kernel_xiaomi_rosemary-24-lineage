@@ -310,6 +310,7 @@ enum mt_cpu_dvfs_id {
 /* 1mV=>10uV */
 /* EEM */
 #define EEM_V_BASE		(40000)
+#define EEM_OFFSET_PROC_SHOW
 #define EEM_STEP		(625)
 
 /* CPU */

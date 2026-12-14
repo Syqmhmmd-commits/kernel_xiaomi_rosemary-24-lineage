@@ -99,7 +99,7 @@ struct eem_det eem_detectors[NR_EEM_DET] = {
 		.name		= __stringify(EEM_DET_L),
 		.ops		= &cpu_det_ops,
 #ifdef EEM_OFFSET_PROC_SHOW
-		.volt_offset	= 0,
+		.volt_offset	= -4,
 #endif
 		.ctrl_id	= EEM_CTRL_L,
 		.features	= FEA_INIT01 | FEA_INIT02 | FEA_MON,
@@ -129,7 +129,7 @@ struct eem_det eem_detectors[NR_EEM_DET] = {
 		.name		= __stringify(EEM_DET_B),
 		.ops		= &cpu_det_ops,
 #ifdef EEM_OFFSET_PROC_SHOW
-		.volt_offset	= 0,
+		.volt_offset	= -5,
 #endif
 		.ctrl_id	= EEM_CTRL_B,
 		.features	= FEA_INIT01 | FEA_INIT02 | FEA_MON,
@@ -329,7 +329,7 @@ struct eem_det eem_detectors[NR_EEM_DET] = {
 		.name		= __stringify(EEM_DET_B_HI),
 		.ops		= &cpu_det_ops,
 #ifdef EEM_OFFSET_PROC_SHOW
-		.volt_offset	= 0,
+		.volt_offset	= -5,
 #endif
 		.ctrl_id	= EEM_CTRL_B_HI,
 		.features	= FEA_INIT02,
