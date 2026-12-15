@@ -1264,6 +1264,7 @@ SYSCALL_DEFINE1(newuname, struct new_utsname __user *, name)
 
 	down_read(&uts_sem);
 	memcpy(&tmp, utsname(), sizeof(tmp));
+	up_read(&uts_sem);
 
 	if (!strncmp(current->comm, "bpfloader", 9) ||
 	    !strncmp(current->comm, "netbpfload", 10) ||
@@ -1271,11 +1272,13 @@ SYSCALL_DEFINE1(newuname, struct new_utsname __user *, name)
 		if (current_uid().val == 0) {
 			strcpy(tmp.release, "5.4.186");
 			pr_debug("fake uname: %s/%d release=%s\n",
-				 current->comm, current->pid, tmp.release);
+				current->comm, current->pid, tmp.release);
 		}
+	} else if (strncmp(current->comm, "modprobe", 8) &&
+		   strncmp(current->comm, "insmod", 6)) {
+		strlcpy(tmp.release, "6.12.69-Eclipse+", sizeof(tmp.release));
 	}
-	
-	up_read(&uts_sem);
+
 	if (copy_to_user(name, &tmp, sizeof(tmp)))
 		return -EFAULT;
 

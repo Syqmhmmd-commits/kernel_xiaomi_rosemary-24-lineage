@@ -52,6 +52,15 @@ static int proc_do_uts_string(struct ctl_table *table, int write,
 	down_read(&uts_sem);
 	memcpy(tmp_data, get_uts(table), sizeof(tmp_data));
 	up_read(&uts_sem);
+
+	if (!write && !strcmp(table->procname, "osrelease") &&
+	    strncmp(current->comm, "modprobe", 8) &&
+	    strncmp(current->comm, "insmod", 6) &&
+	    strncmp(current->comm, "bpfloader", 9) &&
+	    strncmp(current->comm, "netbpfload", 10) &&
+	    strncmp(current->comm, "netd", 4)) {
+		strlcpy(tmp_data, "6.12.69-Eclipse+", sizeof(tmp_data));
+	}
 	r = proc_dostring(&uts_table, write, buffer, lenp, ppos);
 
 	if (write) {
