@@ -650,9 +650,9 @@ static bool _rollback_all_to_GPU_for_idle(void)
 unsigned long long layering_get_frame_bw(void)
 {
 	static unsigned long long bw_base;
-	unsigned int timing_fps = 60;
+	unsigned int timing_fps = 66;
 #ifdef CONFIG_MTK_HIGH_FRAME_RATE
-	unsigned int _vact_timing_FPS = 6000;/*real fps * 100*/
+	unsigned int _vact_timing_FPS = 6600;/*real fps * 100*/
 #endif
 	if (bw_base)
 		return bw_base;

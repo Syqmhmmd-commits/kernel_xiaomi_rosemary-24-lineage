@@ -1122,6 +1122,7 @@ static int mtkfb_ioctl(struct fb_info *info, unsigned int cmd,
 				    primary_display_get_original_height();
 			dispif_info[displayid].displayMode =
 				    primary_display_is_video_mode() ? 0 : 1;
+			dispif_info[displayid].vsyncFPS = 6600;
 		} else {
 			DISP_PR_ERR(
 				"information for displayid: %d is not available now\n",
@@ -2268,9 +2269,7 @@ int __parse_tag_videolfb(struct device_node *node)
 			sizeof(mtkfb_lcm_name));
 		mtkfb_lcm_name[strlen(videolfb_tag->lcmname)] = '\0';
 
-		lcd_fps = videolfb_tag->fps;
-		if (lcd_fps == 0)
-			lcd_fps = 6000;
+		lcd_fps = 6600;
 
 		islcmconnected = videolfb_tag->islcmfound;
 		vramsize = videolfb_tag->vram;

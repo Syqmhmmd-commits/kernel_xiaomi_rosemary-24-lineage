@@ -285,7 +285,7 @@ static void lcm_get_params(struct LCM_PARAMS *params)
 
 	params->dsi.vertical_sync_active = 2;
 	params->dsi.vertical_backporch = 9;
-	params->dsi.vertical_frontporch = 21;
+	params->dsi.vertical_frontporch = 4;
 	params->dsi.vertical_active_line = FRAME_HEIGHT;
 
 	params->dsi.horizontal_sync_active = 14;
@@ -296,7 +296,7 @@ static void lcm_get_params(struct LCM_PARAMS *params)
 	//params->dsi.ssc_range = 4;
 	params->dsi.ssc_disable = 1;
 #ifndef CONFIG_FPGA_EARLY_PORTING
-	params->dsi.PLL_CLOCK = 549;
+	params->dsi.PLL_CLOCK = 560;
 	/* this value must be in MTK suggested table */
 #else
 	params->dsi.pll_div1 = 0;

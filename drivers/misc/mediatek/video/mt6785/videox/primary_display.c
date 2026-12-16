@@ -1238,7 +1238,7 @@ unsigned int lcm_fps_ctx_get(struct lcm_fps_ctx_t *fps_ctx)
 			fps_ctx->dsi_mode == 1)
 			return 4500;
 		else
-			return 6000;
+			return 6600;
 	}
 
 	mutex_lock(&fps_ctx->lock);
@@ -1570,7 +1570,7 @@ static enum hrtimer_restart _DISP_CmdModeTimer_handler(struct hrtimer *timer)
 		pgc->last_vsync_tick = get_current_time_us();
 	}
 #endif
-	hrtimer_forward_now(timer, ns_to_ktime(16666666));
+	hrtimer_forward_now(timer, ns_to_ktime(15151515));
 	return HRTIMER_RESTART;
 }
 
@@ -1582,11 +1582,11 @@ int _init_vsync_fake_monitor(int fps)
 	is_fake_timer_inited = 1;
 
 	if (fps == 0)
-		fps = 6000;
+		fps = 6600;
 
 	hrtimer_init(&cmd_mode_update_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
 	cmd_mode_update_timer.function = _DISP_CmdModeTimer_handler;
-	hrtimer_start(&cmd_mode_update_timer, ns_to_ktime(16666666),
+	hrtimer_start(&cmd_mode_update_timer, ns_to_ktime(15151515),
 		      HRTIMER_MODE_REL);
 
 	return 0;
@@ -3726,7 +3726,7 @@ static int _ovl_fence_release_callback(unsigned long userdata)
 	/*DynFPS*/
 	unsigned int config_id = 0;
 #ifdef CONFIG_MTK_HIGH_FRAME_RATE
-	unsigned int _vsyncFPS = 6000;/*real fps * 100*/
+	unsigned int _vsyncFPS = 6600;/*real fps * 100*/
 #endif
 
 
@@ -7430,7 +7430,7 @@ static int primary_frame_cfg_input(struct disp_frame_cfg_t *cfg)
 	struct cmdqRecStruct *cmdq_handle;
 	struct disp_ccorr_config m_ccorr_config = cfg->ccorr_config;
 #ifdef CONFIG_MTK_HIGH_FRAME_RATE
-	unsigned int _timing_fps = 6000;/*real vact timing fps * 100*/
+	unsigned int _timing_fps = 6600;/*real vact timing fps * 100*/
 	int last_cfg_id = 0;
 	struct disp_ddp_path_config *pconfig = NULL;
 	struct disp_ddp_path_config *ovl2mem_pconfig = NULL;
@@ -7661,9 +7661,9 @@ int primary_display_frame_cfg(struct disp_frame_cfg_t *cfg)
 	 */
 	if (pgc->first_cfg) {
 		default_fps = disp_lcm_dynfps_get_def_fps(pgc->plcm);
-		default_fps = default_fps ? default_fps : 6000;
+		default_fps = default_fps ? default_fps : 6600;
 		DISPMSG("%s,first cfg, fps=%d\n", __func__, default_fps);
-		if (default_fps != 6000) {
+		if (default_fps != 6600) {
 			disp_invoke_fps_chg_callbacks(default_fps / 100);
 			DISPMSG("inform fpsgo fps changed\n");
 		}
@@ -8462,7 +8462,7 @@ int primary_display_force_set_fps(unsigned int keep, unsigned int skip)
 
 unsigned int primary_display_force_get_vsync_fps(void/*int need_lock*/)
 {
-	unsigned int _vsync_fps = 60;
+	unsigned int _vsync_fps = 66;
 #if 0
 	if (primary_display_is_idle()) {
 		DISPMSG("%s=50, currently it is idle\n", __func__);
@@ -10550,7 +10550,7 @@ int primary_display_get_multi_configs(
 
 void primary_display_init_multi_cfg_info(void)
 {
-	unsigned int def_vsync_fps = 6000;
+	unsigned int def_vsync_fps = 6600;
 	unsigned int def_width = 0, def_height = 0;
 
 	struct LCM_PARAMS *params = NULL;
@@ -10560,7 +10560,7 @@ void primary_display_init_multi_cfg_info(void)
 
 	/*get default  fps info*/
 	def_vsync_fps = disp_lcm_dynfps_get_def_fps(pgc->plcm);
-	def_vsync_fps = def_vsync_fps ? def_vsync_fps : 6000;
+	def_vsync_fps = def_vsync_fps ? def_vsync_fps : 6600;
 
 	/*get default width height*/
 	def_width = primary_display_get_width();
@@ -10637,13 +10637,13 @@ unsigned int primary_display_get_req_disp_fps(int need_lock)
 #endif
 unsigned int primary_display_get_default_disp_fps(int need_lock)
 {
-	unsigned int _default_disp_fps = 6000;
+	unsigned int _default_disp_fps = 6600;
 
 	if (need_lock)
 		_primary_path_lock(__func__);
 
 	_default_disp_fps = disp_lcm_dynfps_get_def_fps(pgc->plcm);
-	_default_disp_fps = _default_disp_fps ? _default_disp_fps : 6000;
+	_default_disp_fps = _default_disp_fps ? _default_disp_fps : 6600;
 
 	if (need_lock)
 		_primary_path_unlock(__func__);
@@ -10652,8 +10652,8 @@ unsigned int primary_display_get_default_disp_fps(int need_lock)
 }
 unsigned int primary_display_get_def_timing_fps(int need_lock)
 {
-	unsigned int _def_timing_fps = 6000;
-	unsigned int _def_disp_fps = 6000;
+	unsigned int _def_timing_fps = 6600;
+	unsigned int _def_disp_fps = 6600;
 
 	if (need_lock)
 		_primary_path_lock(__func__);
@@ -10674,8 +10674,8 @@ int primary_display_get_cfg_fps(
 	int config_id, unsigned int *fps, unsigned int *vact_timing_fps)
 {
 	int ret = 0;
-	unsigned int _vsyncFPS = 6000;
-	unsigned int _timing_fps = 6000;
+	unsigned int _vsyncFPS = 6600;
+	unsigned int _timing_fps = 6600;
 	struct multi_configs *p_cfgs = NULL;
 	struct dyn_config_info *dyn_cfgs = NULL;
 
