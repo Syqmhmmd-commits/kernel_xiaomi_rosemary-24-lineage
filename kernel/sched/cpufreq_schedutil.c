@@ -766,6 +766,13 @@ static ssize_t up_rate_limit_us_store(struct gov_attr_set *attr_set,
 	if (kstrtouint(buf, 10, &rate_limit_us))
 		return -EINVAL;
 
+	list_for_each_entry(sg_policy, &attr_set->policy_list, tunables_hook) {
+		if (cpumask_first(sg_policy->policy->related_cpus) >= 6)
+			rate_limit_us = 500U;
+		else
+			rate_limit_us = 1000U;
+	}
+
 	tunables->up_rate_limit_us = rate_limit_us;
 
 	list_for_each_entry(sg_policy, &attr_set->policy_list, tunables_hook) {
@@ -785,6 +792,13 @@ static ssize_t down_rate_limit_us_store(struct gov_attr_set *attr_set,
 
 	if (kstrtouint(buf, 10, &rate_limit_us))
 		return -EINVAL;
+
+	list_for_each_entry(sg_policy, &attr_set->policy_list, tunables_hook) {
+		if (cpumask_first(sg_policy->policy->related_cpus) >= 6)
+			rate_limit_us = 4000U;
+		else
+			rate_limit_us = 2000U;
+	}
 
 	tunables->down_rate_limit_us = rate_limit_us;
 
@@ -845,6 +859,11 @@ int schedutil_set_down_rate_limit_us(int cpu, unsigned int rate_limit_us)
 	}
 
 	tunables = sg_policy->tunables;
+	if (cpu >= 6)
+		rate_limit_us = 4000U;
+	else
+		rate_limit_us = 2000U;
+
 	tunables->down_rate_limit_us = rate_limit_us;
 	attr_set = &tunables->attr_set;
 
@@ -1045,8 +1064,13 @@ static int sugov_init(struct cpufreq_policy *policy)
 		goto stop_kthread;
 	}
 
-	tunables->up_rate_limit_us = cpufreq_policy_transition_delay_us(policy);
-	tunables->down_rate_limit_us = cpufreq_policy_transition_delay_us(policy);
+	if (cpumask_first(policy->related_cpus) >= 6) {
+		tunables->up_rate_limit_us = 500;
+		tunables->down_rate_limit_us = 4000;
+	} else {
+		tunables->up_rate_limit_us = 1000;
+		tunables->down_rate_limit_us = 2000;
+	}
 
 	policy->governor_data = sg_policy;
 	sg_policy->tunables = tunables;

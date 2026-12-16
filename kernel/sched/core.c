@@ -7867,6 +7867,13 @@ static ssize_t cpu_uclamp_write(struct kernfs_open_file *of, char *buf,
 	if (req.ret)
 		return req.ret;
 
+	if (clamp_id == UCLAMP_MIN && of->kn && of->kn->parent &&
+	    of->kn->parent->name &&
+	    strstr(of->kn->parent->name, "top-app") && req.util < 512) {
+		req.util = 512;
+		req.percent = UCLAMP_PERCENT_SCALE / 2;
+	}
+
 	static_branch_enable(&sched_uclamp_used);
 
 	mutex_lock(&uclamp_mutex);
