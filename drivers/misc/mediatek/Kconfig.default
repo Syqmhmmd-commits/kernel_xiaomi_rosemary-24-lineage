@@ -20,7 +20,6 @@ config ANDROID_DEFAULT_SETTING
 	select BLOCK
 	select BPF_LSM
 	select BPF_JIT
-	select BPF_JIT_ALWAYS_ON if ARM64
 	select BPF_PRELOAD
 	select BPF_SYSCALL
 	select CGROUP_BPF

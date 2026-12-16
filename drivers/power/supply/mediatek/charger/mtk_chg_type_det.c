@@ -694,10 +694,19 @@ static int mt_usb_get_property(struct power_supply *psy,
 		val->intval = HVDCP3_NONE;
 		break;
 	case POWER_SUPPLY_PROP_CURRENT_MAX:
-		val->intval = 500000;
+		if (mtk_chg->cti && mtk_chg->cti->pd_active)
+			val->intval = 3000000;
+		else if (mtk_chg->chg_type == STANDARD_CHARGER ||
+			 mtk_chg->chg_type == NONSTANDARD_CHARGER)
+			val->intval = 2000000;
+		else
+			val->intval = 500000;
 		break;
 	case POWER_SUPPLY_PROP_VOLTAGE_MAX:
-		val->intval = 5000000;
+		if (mtk_chg->cti && mtk_chg->cti->pd_active)
+			val->intval = 9000000;
+		else
+			val->intval = 5000000;
 		break;
 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
 		val->intval = battery_get_vbus();
