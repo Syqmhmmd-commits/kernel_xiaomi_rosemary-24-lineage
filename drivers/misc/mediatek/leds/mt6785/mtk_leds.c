@@ -783,7 +783,7 @@ int mt_brightness_set_pmic(enum mt65xx_led_pmic pmic_type, u32 level, u32 div)
 	return -1;
 }
 
-int mt_mt65xx_led_set_cust(struct cust_mt65xx_led *cust, int level)
+__nocfi int mt_mt65xx_led_set_cust(struct cust_mt65xx_led *cust, int level)
 {
 #ifdef CONFIG_MTK_PWM
 	struct nled_setting led_tmp_setting = { 0, 0, 0 };
